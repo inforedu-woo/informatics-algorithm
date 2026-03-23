@@ -1,0 +1,1705 @@
+
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="파이썬 코드 없이 실생활 사례와 손으로 직접 해보는 활동을 통해 알고리즘의 핵심 원리를 체험하고 발견하는 고등학교 1학년 대상 활동 중심 교육자료입니다.">
+      
+      
+        <meta name="author" content="Created with EduFlow">
+      
+      
+      
+        <link rel="prev" href="../chapter07/">
+      
+      
+        <link rel="next" href="../chapter09/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.4">
+    
+    
+      
+        <title>퀵 정렬 – 기준을 세우고 빠르게 나누기 - 고등학교 정보 III. 1. 알고리즘</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+KR:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Noto Sans KR";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/custom.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#chapter-08" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href=".." title="고등학교 정보 III. 1. 알고리즘" class="md-header__button md-logo" aria-label="고등학교 정보 III. 1. 알고리즘" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            고등학교 정보 III. 1. 알고리즘
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              퀵 정렬 – 기준을 세우고 빠르게 나누기
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-purple"  aria-label="다크 모드로 전환"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="다크 모드로 전환" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="deep-purple"  aria-label="라이트 모드로 전환"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="라이트 모드로 전환" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="탭" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../chapter01/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 1 - 문제분해와 모델링 – 알고리즘을 만나기 전에
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../chapter06/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 2 - 정렬 알고리즘 – 데이터를 순서대로 나열하는 방법
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../chapter11/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 3 - 탐색 알고리즘 – 원하는 데이터를 찾아라
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="고등학교 정보 III. 1. 알고리즘" class="md-nav__button md-logo" aria-label="고등학교 정보 III. 1. 알고리즘" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    고등학교 정보 III. 1. 알고리즘
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1 - 문제분해와 모델링 – 알고리즘을 만나기 전에
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 1 - 문제분해와 모델링 – 알고리즘을 만나기 전에
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    컴퓨터로 해결할 수 있는 문제?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    문제해결 5단계 로드맵
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    문제분해 – 크고 복잡한 문제를 쪼개라!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    모델링 – 복잡한 세상을 단순하게 표현하기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    시간복잡도 – 알고리즘의 효율을 측정하는 방법
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 2 - 정렬 알고리즘 – 데이터를 순서대로 나열하는 방법
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 2 - 정렬 알고리즘 – 데이터를 순서대로 나열하는 방법
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    버블 정렬 – 거품처럼 큰 수가 떠오른다
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    삽입 정렬 – 카드 패를 정리하듯이
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    퀵 정렬 – 기준을 세우고 빠르게 나누기
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    퀵 정렬 – 기준을 세우고 빠르게 나누기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 이 장에서 배우는 것
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 핵심 개념
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📚 핵심 개념">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-pivot-partition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개념 1: 피벗(Pivot)과 분할(Partition)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개념 2: 재귀적 정렬 – 나눈 뒤 또 나누기
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-2-8-1-9-3-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔨 따라하기 – 배열 [6, 2, 8, 1, 9, 3, 7] 정렬
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔨 따라하기 – 배열 [6, 2, 8, 1, 9, 3, 7] 정렬">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: 첫 번째 분할 – 피벗 6
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-2-1-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: 왼쪽 부분 [2, 1, 3] 정렬
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-8-9-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: 오른쪽 부분 [8, 9, 7] 정렬
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: 합치기
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 연습 문제
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📝 연습 문제">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        기본 문제 ✏️
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        응용 문제 🧠
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ 주의할 점
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔬 심화 문제 (도전!)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ 점검하기
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📌 핵심 개념 요약
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔗 다음 장 미리보기
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    번외편 – 또 다른 정렬 알고리즘들
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    정렬 알고리즘 대결 – 누가 가장 효율적인가?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 3 - 탐색 알고리즘 – 원하는 데이터를 찾아라
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 3 - 탐색 알고리즘 – 원하는 데이터를 찾아라
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    순차 탐색 – 처음부터 하나씩 확인하기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    이진 탐색 – 반씩 줄여서 빠르게 찾기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    순차 vs 이진 탐색 대결 – 어떤 탐색이 더 똑똑할까?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 이 장에서 배우는 것
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 핵심 개념
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📚 핵심 개념">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-pivot-partition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개념 1: 피벗(Pivot)과 분할(Partition)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개념 2: 재귀적 정렬 – 나눈 뒤 또 나누기
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-2-8-1-9-3-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔨 따라하기 – 배열 [6, 2, 8, 1, 9, 3, 7] 정렬
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔨 따라하기 – 배열 [6, 2, 8, 1, 9, 3, 7] 정렬">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: 첫 번째 분할 – 피벗 6
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-2-1-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: 왼쪽 부분 [2, 1, 3] 정렬
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-8-9-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: 오른쪽 부분 [8, 9, 7] 정렬
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: 합치기
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 연습 문제
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📝 연습 문제">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        기본 문제 ✏️
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        응용 문제 🧠
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ 주의할 점
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔬 심화 문제 (도전!)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ 점검하기
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📌 핵심 개념 요약
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔗 다음 장 미리보기
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="chapter-08">Chapter 08. 퀵 정렬 – 기준을 세우고 빠르게 나누기<a class="headerlink" href="#chapter-08" title="Permanent link">&para;</a></h1>
+<p><strong>Part 2</strong> | 정렬 알고리즘 – 데이터를 순서대로 나열하는 방법</p>
+<hr />
+<h2 id="_1">🎯 이 장에서 배우는 것<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 퀵 정렬의 <strong>피벗 선택 → 분할 → 재귀적 정렬</strong> 과정을 단계별로 설명할 수 있다</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 맨 앞 원소를 피벗으로 고정하여 <strong>분할 과정과 비교 횟수</strong>를 직접 추적할 수 있다</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 최선·최악·평균 시간복잡도를 분석하고, <strong>피벗 선택이 성능에 미치는 영향</strong>을 이해할 수 있다</li>
+</ul>
+<hr />
+<h2 id="_2">📚 핵심 개념<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="1-pivot-partition">개념 1: 피벗(Pivot)과 분할(Partition)<a class="headerlink" href="#1-pivot-partition" title="Permanent link">&para;</a></h3>
+<p><strong>비유로 시작</strong> 🏃</p>
+<blockquote>
+<p>체육 시간에 선생님이 "키 160cm인 민수를 기준으로, 민수보다 작은 사람은 왼쪽, 큰 사람은 오른쪽에 서세요!"라고 말하는 장면을 떠올려 보세요. 여기서 민수가 바로 <strong>피벗(기준값)</strong> 이고, 양쪽으로 나누는 행동이 <strong>분할(Partition)</strong> 입니다.</p>
+</blockquote>
+<p><strong>정확한 정의</strong></p>
+<ul>
+<li><strong>피벗(Pivot)</strong>: 배열에서 기준으로 선택한 하나의 원소</li>
+<li><strong>분할(Partition)</strong>: 피벗보다 <strong>작은 값은 왼쪽</strong>, <strong>큰 값은 오른쪽</strong>으로 재배치하는 과정</li>
+<li>분할이 끝나면 피벗은 <strong>자기 자리(정렬된 최종 위치)</strong> 에 놓이게 됩니다</li>
+</ul>
+<p><strong>예시로 확인</strong> 🎵</p>
+<blockquote>
+<p>음악 플레이리스트에서 재생시간을 기준으로 정렬한다고 합시다. 첫 번째 곡의 재생시간이 3분 30초라면, 이 곡을 피벗으로 삼아 "3분 30초보다 짧은 곡 | <strong>3분 30초</strong> | 3분 30초보다 긴 곡"으로 나눌 수 있어요.</p>
+</blockquote>
+<hr />
+<h3 id="2">개념 2: 재귀적 정렬 – 나눈 뒤 또 나누기<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<p><strong>비유로 시작</strong> 🪆</p>
+<blockquote>
+<p>러시아 인형(마트료시카)처럼 큰 문제 안에 같은 모양의 작은 문제가 들어 있는 것, 기억하시죠? 퀵 정렬은 <strong>분할한 왼쪽·오른쪽 부분에 다시 같은 과정을 반복</strong>합니다. 원소가 1개 이하가 될 때까지요!</p>
+</blockquote>
+<p><strong>정확한 정의</strong></p>
+<p>퀵 정렬의 전체 흐름은 딱 세 단계입니다.</p>
+<ul>
+<li><strong>① 피벗 선택</strong> → 배열에서 기준 원소를 하나 고른다</li>
+<li><strong>② 분할</strong> → 피벗 기준으로 작은 쪽 / 큰 쪽으로 나눈다</li>
+<li><strong>③ 재귀 호출</strong> → 왼쪽 부분과 오른쪽 부분에 대해 ①~②를 반복한다</li>
+</ul>
+<div class="mermaid">flowchart TD
+    A["배열을 받는다"] --&gt; B["① 피벗 선택&lt;br/&gt;(맨 앞 원소)"]
+    B --&gt; C["② 분할&lt;br/&gt;작은 값 | 피벗 | 큰 값"]
+    C --&gt; D{"부분 배열의&lt;br/&gt;원소가 1개 이하?"}
+    D -- "아니오" --&gt; B
+    D -- "예" --&gt; E["정렬 완료! ✅"]</div>
+<hr />
+<h2 id="6-2-8-1-9-3-7">🔨 따라하기 – 배열 [6, 2, 8, 1, 9, 3, 7] 정렬<a class="headerlink" href="#6-2-8-1-9-3-7" title="Permanent link">&para;</a></h2>
+<h3 id="step-1-6">Step 1: 첫 번째 분할 – 피벗 6<a class="headerlink" href="#step-1-6" title="Permanent link">&para;</a></h3>
+<p>맨 앞 원소 <strong>6</strong>을 피벗으로 선택합니다. 나머지 원소를 하나씩 피벗과 비교하세요.</p>
+<ul>
+<li><strong>2</strong> → 6보다 작다 → 왼쪽</li>
+<li><strong>8</strong> → 6보다 크다 → 오른쪽</li>
+<li><strong>1</strong> → 6보다 작다 → 왼쪽</li>
+<li><strong>9</strong> → 6보다 크다 → 오른쪽</li>
+<li><strong>3</strong> → 6보다 작다 → 왼쪽</li>
+<li><strong>7</strong> → 6보다 크다 → 오른쪽</li>
+</ul>
+<p><strong>비교 횟수: 6회</strong></p>
+<p>분할 결과:</p>
+<div class="mermaid">flowchart LR
+    subgraph 왼쪽["왼쪽 (피벗보다 작은 값)"]
+        L["2, 1, 3"]
+    end
+    subgraph 피벗["피벗 ✅"]
+        P["6"]
+    end
+    subgraph 오른쪽["오른쪽 (피벗보다 큰 값)"]
+        R["8, 9, 7"]
+    end
+    왼쪽 --- 피벗 --- 오른쪽</div>
+<blockquote>
+<p>💡 <strong>알아보기</strong>: 피벗 6은 이제 정렬된 최종 위치에 놓였습니다! 왼쪽에 3개, 오른쪽에 3개이므로 꽤 균등하게 나뉘었네요.</p>
+</blockquote>
+<hr />
+<h3 id="step-2-2-1-3">Step 2: 왼쪽 부분 [2, 1, 3] 정렬<a class="headerlink" href="#step-2-2-1-3" title="Permanent link">&para;</a></h3>
+<p>피벗 = <strong>2</strong> (맨 앞 원소)</p>
+<ul>
+<li><strong>1</strong> → 2보다 작다 → 왼쪽</li>
+<li><strong>3</strong> → 2보다 크다 → 오른쪽</li>
+</ul>
+<p><strong>비교 횟수: 2회</strong> → 결과: <strong>[1] / 2 / [3]</strong></p>
+<p>1과 3은 원소가 하나뿐이므로 정렬 완료! → <strong>1, 2, 3</strong></p>
+<hr />
+<h3 id="step-3-8-9-7">Step 3: 오른쪽 부분 [8, 9, 7] 정렬<a class="headerlink" href="#step-3-8-9-7" title="Permanent link">&para;</a></h3>
+<p>피벗 = <strong>8</strong> (맨 앞 원소)</p>
+<ul>
+<li><strong>9</strong> → 8보다 크다 → 오른쪽</li>
+<li><strong>7</strong> → 8보다 작다 → 왼쪽</li>
+</ul>
+<p><strong>비교 횟수: 2회</strong> → 결과: <strong>[7] / 8 / [9]</strong></p>
+<p>각각 원소가 하나이므로 정렬 완료! → <strong>7, 8, 9</strong></p>
+<hr />
+<h3 id="step-4">Step 4: 합치기<a class="headerlink" href="#step-4" title="Permanent link">&para;</a></h3>
+<p>모든 부분이 정렬되었으니 순서대로 이어 붙입니다.</p>
+<div class="mermaid">flowchart LR
+    A["1, 2, 3"] --- B["6"] --- C["7, 8, 9"]
+    D["최종 결과: 1, 2, 3, 6, 7, 8, 9 ✅"]</div>
+<p><strong>총 비교 횟수: 6 + 2 + 2 = 10회</strong></p>
+<hr />
+<h2 id="_3">📝 연습 문제<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h3 id="_4">기본 문제 ✏️<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p><strong>배열 [5, 3, 7, 2, 8, 1]을 퀵 정렬하세요.</strong> (피벗은 항상 맨 앞 원소)</p>
+<p><strong>1차 분할 (피벗 = 5)</strong></p>
+<blockquote>
+<p>💡 각 원소를 피벗 5와 비교하여 왼쪽/오른쪽으로 나누어 보세요.</p>
+</blockquote>
+<ul>
+<li>3 → 5보다 ______ → __쪽</li>
+<li>7 → 5보다 ______ → __쪽</li>
+<li>2 → 5보다 ______ → __쪽</li>
+<li>8 → 5보다 ______ → __쪽</li>
+<li>1 → 5보다 ______ → __쪽</li>
+</ul>
+<p>비교 횟수: ___회</p>
+<p>분할 결과: [ ______ ] / <strong>5</strong> / [ ______ ]</p>
+<details><summary>정답 확인</summary>
+
+- 3 → 작다 → 왼쪽 / 7 → 크다 → 오른쪽 / 2 → 작다 → 왼쪽 / 8 → 크다 → 오른쪽 / 1 → 작다 → 왼쪽
+- 비교 횟수: **5회**
+- 분할 결과: **[3, 2, 1]** / **5** / **[7, 8]**
+
+</details>
+
+<p><strong>이어서 풀어보기</strong> – 왼쪽 [3, 2, 1]과 오른쪽 [7, 8]도 같은 방식으로 정렬을 계속해 보세요!</p>
+<ul>
+<li>왼쪽 [3, 2, 1] → 피벗 = ___ → 결과: [ ___ ] / ___ / [ ___ ] → 비교 ___회</li>
+<li>오른쪽 [7, 8] → 피벗 = ___ → 결과: [ ___ ] / ___ / [ ___ ] → 비교 ___회</li>
+<li>총 비교 횟수 합계: ______회</li>
+<li>최종 정렬 결과: __________________</li>
+</ul>
+<hr />
+<h3 id="_5">응용 문제 🧠<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>생각해보기</strong>: 이미 정렬된 배열 <strong>[1, 2, 3, 4, 5]</strong> 에 퀵 정렬을 적용하면 어떻게 될까요?</p>
+</blockquote>
+<p><strong>1차 분할</strong>: 피벗 = 1 → 왼쪽에 ___개, 오른쪽에 ___개</p>
+<p><strong>2차 분할</strong>: 피벗 = 2 → 왼쪽에 ___개, 오른쪽에 ___개</p>
+<p><strong>3차 분할</strong>: 피벗 = 3 → 왼쪽에 ___개, 오른쪽에 ___개</p>
+<p><strong>4차 분할</strong>: 피벗 = 4 → 왼쪽에 ___개, 오른쪽에 ___개</p>
+<p>총 비교 횟수: ___ + ___ + ___ + ___ = ___회</p>
+<p>이 상황에서 느려지는 이유를 자신의 말로 적어 보세요:</p>
+<blockquote>
+<p>____________________________________________________</p>
+</blockquote>
+<hr />
+<h2 id="_6">⚠️ 주의할 점<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p><strong>1. 피벗 선택이 성능을 결정한다!</strong></p>
+<blockquote>
+<p>피벗이 매번 가장 작은 값(또는 가장 큰 값)이 되면, 한쪽에만 원소가 몰립니다. 이때 시간복잡도는 <strong>O(n²)</strong> 로 느려져요. 반대로 피벗이 중간값에 가까우면 균등하게 나뉘어 <strong>O(n log n)</strong> 으로 빠릅니다.</p>
+</blockquote>
+<p><strong>2. 최선과 최악의 차이를 기억하자</strong></p>
+<ul>
+<li><strong>최선/평균</strong>: 매번 절반씩 나뉨 → <strong>O(n log n)</strong></li>
+<li><strong>최악</strong>: 이미 정렬된 배열 + 맨 앞 피벗 → 매번 한쪽만 → <strong>O(n²)</strong></li>
+<li><strong>개선 방법</strong>: 랜덤 피벗, 중앙값 피벗(세 원소의 중앙값) 등으로 최악을 피할 수 있습니다</li>
+</ul>
+<hr />
+<h2 id="_7">🔬 심화 문제 (도전!)<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>같은 배열 [6, 2, 8, 1, 9, 3, 7]에서 <strong>가운데 원소(1번째 = 인덱스 3, 값 1)</strong> 를 피벗으로 선택하면 분할 결과가 어떻게 달라질까요? 맨 앞 피벗일 때와 비교하여 어느 쪽이 더 균등한 분할인지 적어 보세요.</p>
+<p>____________________________________________________</p>
+</blockquote>
+<hr />
+<h2 id="_8">✅ 점검하기<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<p><strong>1.</strong> 퀵 정렬의 세 단계를 순서대로 쓰세요.</p>
+<details><summary>정답 확인</summary>
+
+① 피벗 선택 → ② 분할 (피벗 기준으로 작은 값/큰 값 분리) → ③ 재귀 호출 (부분 배열에 대해 반복)
+
+</details>
+
+<p><strong>2.</strong> 원소 n개 배열에서 퀵 정렬의 평균 시간복잡도와 최악 시간복잡도는?</p>
+<details><summary>정답 확인</summary>
+
+평균: **O(n log n)** / 최악: **O(n²)** — 최악은 피벗이 매번 가장 작거나 큰 값일 때 발생
+
+</details>
+
+<p><strong>3.</strong> 이미 정렬된 배열에서 맨 앞 원소를 피벗으로 쓰면 왜 느려지나요?</p>
+<details><summary>정답 확인</summary>
+
+피벗이 항상 최솟값이므로 왼쪽에 0개, 오른쪽에 (n-1)개로 나뉩니다. 분할이 전혀 균등하지 않아 n번의 분할을 해야 하고, 총 비교 횟수가 n + (n-1) + (n-2) + … + 1 = **n(n-1)/2** 로 O(n²)이 됩니다.
+
+</details>
+
+<hr />
+<h2 id="_9">📌 핵심 개념 요약<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>정리하기</strong></p>
+<ul>
+<li><strong>퀵 정렬</strong> = 피벗 선택 → 분할 → 재귀 호출의 반복</li>
+<li><strong>분할</strong>: 피벗보다 작은 값은 왼쪽, 큰 값은 오른쪽으로 배치. 분할 후 피벗은 최종 자리에 고정</li>
+<li><strong>시간복잡도</strong>: 평균 <strong>O(n log n)</strong>, 최악 <strong>O(n²)</strong></li>
+<li><strong>피벗이 핵심</strong>: 균등한 분할일수록 빠르고, 치우친 분할일수록 느리다</li>
+<li><strong>개선</strong>: 랜덤 피벗, 세 값의 중앙값 피벗 등으로 최악을 방지할 수 있다</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="_10">🔗 다음 장 미리보기<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>다음 시간에는 <strong>병합 정렬(Merge Sort)</strong> 을 배웁니다. 퀵 정렬이 "먼저 나누고 나중에 합치는" 방식이라면, 병합 정렬은 "먼저 잘게 쪼개고 합치면서 정렬하는" 방식입니다. 두 정렬의 차이를 비교하면 분할 정복의 세계가 더 넓어질 거예요! 🚀</p>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
+      
+        <script src="../javascripts/title-link.js"></script>
+      
+    
+  </body>
+</html>
